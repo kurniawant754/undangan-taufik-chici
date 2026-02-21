@@ -5,68 +5,50 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Undangan Taufik & Chici</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
-
 <style>
-body {
-    margin:0;
-    font-family:'Poppins',sans-serif;
-    background: linear-gradient(to bottom, #0a1931, #112d4e);
-    color:white;
-    text-align:center;
-    overflow-x:hidden;
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:linear-gradient(#0a1931,#112d4e);
+color:white;
+text-align:center;
 }
-.cover {
-    position:fixed;
-    width:100%;
-    height:100vh;
-    background:#0a1931;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    z-index:10;
+
+.cover{
+position:fixed;
+width:100%;
+height:100vh;
+background:#0a1931;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:10;
 }
-.cover h1 {
-    font-family:'Playfair Display',serif;
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:25px;
+background:white;
+color:#0a1931;
+font-weight:bold;
+cursor:pointer;
+margin-top:15px;
 }
-button {
-    background:white;
-    color:#0a1931;
-    border:none;
-    padding:12px 25px;
-    border-radius:30px;
-    font-weight:500;
-    cursor:pointer;
-    margin-top:15px;
+
+.box{
+background:rgba(255,255,255,0.1);
+padding:20px;
+margin:20px auto;
+max-width:400px;
+border-radius:15px;
 }
-.container {
-    padding:40px 20px;
-}
-.box {
-    background:rgba(255,255,255,0.08);
-    padding:20px;
-    margin:20px auto;
-    max-width:420px;
-    border-radius:15px;
-}
-h1 {
-    font-family:'Playfair Display',serif;
-    margin-bottom:5px;
-}
-.countdown {
-    margin-top:20px;
-    font-size:18px;
-}
-.footer {
-    margin-top:40px;
-    font-size:14px;
-    opacity:0.8;
-}
-.music-btn {
-    position:fixed;
-    bottom:20px;
-    right:20px;
+
+.music-btn{
+position:fixed;
+bottom:20px;
+right:20px;
 }
 </style>
 </head>
@@ -74,51 +56,34 @@ h1 {
 <body>
 
 <div class="cover" id="cover">
-    <h2>Undangan Pernikahan</h2>
-    <h1>Taufik Kurniawan</h1>
-    <h1>&</h1>
-    <h1>Chici Lisnawati</h1>
-    <p id="guest"></p>
-    <button onclick="openInvite()">Buka Undangan</button>
+<h2>Undangan Pernikahan</h2>
+<h1>Taufik Kurniawan</h1>
+<h1>&</h1>
+<h1>Chici Lisnawati</h1>
+<p id="guest"></p>
+<button onclick="openInvite()">Buka Undangan</button>
 </div>
 
 <audio id="music" loop>
-  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
 </audio>
 
-<div class="container">
+<div style="padding:40px 20px;">
 
 <h1>Taufik Kurniawan</h1>
 <h1>&</h1>
 <h1>Chici Lisnawati</h1>
 
-<p>
-Dengan memohon rahmat dan ridho Allah SWT,<br>
-kami mengundang Bapak/Ibu/Saudara/i<br>
-untuk menghadiri pernikahan kami
-</p>
-
 <div class="box">
 <h2>💍 Akad Nikah</h2>
 <p>14 April 2026</p>
 <p>Cianjur</p>
-<button onclick="window.open('https://maps.google.com?q=Cianjur')">Lihat Lokasi</button>
 </div>
 
 <div class="box">
 <h2>🎉 Resepsi</h2>
 <p>18 April 2026</p>
 <p>Bandung</p>
-<button onclick="window.open('https://maps.google.com?q=Bandung')">Lihat Lokasi</button>
-</div>
-
-<div class="box">
-<h2>💌 Love Story</h2>
-<p>
-Pertemuan sederhana yang Allah takdirkan,<br>
-hingga akhirnya membawa kami pada janji suci ini.<br>
-Semoga menjadi keluarga sakinah, mawaddah, warahmah.
-</p>
 </div>
 
 <div class="box">
@@ -128,14 +93,9 @@ Semoga menjadi keluarga sakinah, mawaddah, warahmah.
 <p>a.n Taufik Kurniawan</p>
 </div>
 
-<div class="countdown">
-<h3>Menuju Akad</h3>
-<div id="timer"></div>
-</div>
-
-<div class="footer">
-Merupakan suatu kehormatan bagi kami atas kehadiran dan doa restunya.<br>
-Wassalamu’alaikum Warahmatullahi Wabarakatuh
+<div class="box">
+<h3>Countdown Menuju Akad</h3>
+<p id="timer"></p>
 </div>
 
 </div>
@@ -144,35 +104,32 @@ Wassalamu’alaikum Warahmatullahi Wabarakatuh
 
 <script>
 function openInvite(){
-    document.getElementById("cover").style.display="none";
-    document.getElementById("music").play();
+document.getElementById("cover").style.display="none";
+document.getElementById("music").play();
 }
 
 function toggleMusic(){
-    var music=document.getElementById("music");
-    if(music.paused){music.play();}
-    else{music.pause();}
+var m=document.getElementById("music");
+if(m.paused){m.play();}else{m.pause();}
 }
 
-var countDownDate = new Date("April 14, 2026 00:00:00").getTime();
+var countDownDate=new Date("April 14, 2026 00:00:00").getTime();
 
 setInterval(function(){
-  var now = new Date().getTime();
-  var distance = countDownDate - now;
-
-  var days = Math.floor(distance/(1000*60*60*24));
-  var hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
-  var minutes = Math.floor((distance%(1000*60*60))/(1000*60));
-  var seconds = Math.floor((distance%(1000*60))/1000);
-
-  document.getElementById("timer").innerHTML =
-  days+" Hari "+hours+" Jam "+minutes+" Menit "+seconds+" Detik";
+var now=new Date().getTime();
+var distance=countDownDate-now;
+var days=Math.floor(distance/(1000*60*60*24));
+var hours=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+var minutes=Math.floor((distance%(1000*60*60))/(1000*60));
+var seconds=Math.floor((distance%(1000*60))/1000);
+document.getElementById("timer").innerHTML=
+days+" Hari "+hours+" Jam "+minutes+" Menit "+seconds+" Detik";
 },1000);
 
-const urlParams = new URLSearchParams(window.location.search);
-const guest = urlParams.get('to');
+const urlParams=new URLSearchParams(window.location.search);
+const guest=urlParams.get('to');
 if(guest){
-document.getElementById("guest").innerHTML = "Kepada Yth: " + guest;
+document.getElementById("guest").innerHTML="Kepada Yth: "+guest;
 }
 </script>
 
